@@ -1,0 +1,1527 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Оформление бронирования | Lauberge GA</title>
+
+<style>
+:root {
+  --blue: #173d67;
+  --blue-dark: #102d4d;
+  --blue-light: #eaf2fa;
+  --accent: #4d83b8;
+  --text: #263748;
+  --muted: #8291a1;
+  --border: #e1e7ee;
+  --bg: #f5f7fa;
+  --white: #ffffff;
+  --success: #25845c;
+  --error: #c74747;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+.container {
+  max-width: 1240px;
+  margin: auto;
+  padding: 0 30px;
+}
+
+/* HEADER */
+
+.header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  min-height: 78px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  color: var(--blue);
+  font-family: Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 2px;
+}
+
+.logo span {
+  display: block;
+  font-family: Arial, sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--muted);
+  text-align: center;
+}
+
+.header-right {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.header-right a {
+  color: var(--blue);
+  text-decoration: none;
+  margin-left: 8px;
+}
+
+/* PAGE */
+
+.page {
+  padding: 35px 0 70px;
+}
+
+.breadcrumbs {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 22px;
+}
+
+.breadcrumbs span {
+  color: var(--blue);
+}
+
+.page-title {
+  font-size: 29px;
+  font-weight: 600;
+  color: var(--blue-dark);
+  margin-bottom: 8px;
+}
+
+.page-subtitle {
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+
+/* STEPS */
+
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.step {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.step-number {
+  width: 27px;
+  height: 27px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--border);
+  background: white;
+}
+
+.step.active {
+  color: var(--blue);
+  font-weight: bold;
+}
+
+.step.active .step-number {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.step-line {
+  width: 45px;
+  height: 1px;
+  background: var(--border);
+}
+
+/* MAIN GRID */
+
+.booking-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 350px;
+  gap: 25px;
+  align-items: start;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* CARDS */
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 25px;
+}
+
+.card-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 22px;
+  gap: 12px;
+}
+
+.card-title {
+  color: var(--blue-dark);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.card-number {
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--blue-light);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-weight: bold;
+  flex-shrink: 0;
+}
+
+.card-heading-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.edit-link {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 12px;
+}
+
+/* HOTEL */
+
+.hotel-info {
+  display: flex;
+  gap: 18px;
+}
+
+.hotel-image {
+  width: 145px;
+  min-width: 145px;
+  height: 125px;
+  border-radius: 7px;
+  background:
+    linear-gradient(135deg, #9db4c8, #dce7ef 55%, #728da5);
+  display: grid;
+  place-items: center;
+  color: white;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.hotel-name {
+  color: var(--blue-dark);
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.hotel-address {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.hotel-rating {
+  color: #d29b3d;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.room-name {
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.room-details {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.booking-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-top: 23px;
+  padding-top: 19px;
+  border-top: 1px solid var(--border);
+}
+
+.detail-label {
+  color: var(--muted);
+  font-size: 11px;
+  margin-bottom: 5px;
+}
+
+.detail-value {
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+/* FORM */
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 17px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.form-group.full {
+  grid-column: 1 / -1;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.required {
+  color: var(--error);
+}
+
+.form-control {
+  width: 100%;
+  height: 43px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0 12px;
+  background: white;
+  outline: none;
+  color: var(--text);
+  transition: .2s;
+}
+
+textarea.form-control {
+  height: 90px;
+  padding: 12px;
+  resize: vertical;
+}
+
+.form-control:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(77,131,184,.1);
+}
+
+.form-control.invalid {
+  border-color: var(--error);
+}
+
+.error-message {
+  display: none;
+  font-size: 11px;
+  color: var(--error);
+}
+
+.form-group.has-error .error-message {
+  display: block;
+}
+
+.form-group.has-error .form-control {
+  border-color: var(--error);
+}
+
+.hint {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* GUESTS */
+
+.guest-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  margin-bottom: 18px;
+}
+
+.guest-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 13px;
+}
+
+.guest-box label {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.guest-box input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--blue);
+  outline: none;
+}
+
+/* CHECKBOXES */
+
+.option-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.option-item:hover {
+  border-color: var(--accent);
+  background: #f9fbfd;
+}
+
+.option-item input {
+  margin-top: 3px;
+  accent-color: var(--blue);
+  width: 16px;
+  height: 16px;
+}
+
+.option-content {
+  flex: 1;
+}
+
+.option-name {
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.option-description {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.option-price {
+  color: var(--blue);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* PAYMENT */
+
+.payment-options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  padding: 15px;
+  cursor: pointer;
+}
+
+.payment-option:has(input:checked) {
+  border-color: var(--blue);
+  background: #f5f9fd;
+}
+
+.payment-option input {
+  accent-color: var(--blue);
+  margin-top: 4px;
+}
+
+.payment-text {
+  flex: 1;
+}
+
+.payment-name {
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.payment-description {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 3px;
+}
+
+.payment-amount {
+  color: var(--blue);
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* PRICE SUMMARY */
+
+.summary {
+  position: sticky;
+  top: 20px;
+}
+
+.summary-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.summary-header {
+  padding: 20px;
+  background: var(--blue);
+  color: white;
+}
+
+.summary-header h2 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.summary-header p {
+  font-size: 11px;
+  opacity: .8;
+}
+
+.summary-body {
+  padding: 20px;
+}
+
+.price-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.price-row span:first-child {
+  color: var(--muted);
+}
+
+.price-row span:last-child {
+  font-weight: 600;
+  text-align: right;
+}
+
+.price-divider {
+  height: 1px;
+  background: var(--border);
+  margin: 17px 0;
+}
+
+.total-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.total-label {
+  font-weight: 600;
+  color: var(--blue-dark);
+}
+
+.total-value {
+  font-size: 23px;
+  font-weight: bold;
+  color: var(--blue);
+}
+
+.pay-now {
+  margin-top: 16px;
+  padding: 14px;
+  background: var(--blue-light);
+  border-radius: 7px;
+  font-size: 12px;
+}
+
+.pay-now strong {
+  color: var(--blue);
+  font-size: 17px;
+}
+
+.summary-note {
+  color: var(--muted);
+  font-size: 11px;
+  margin-top: 16px;
+  line-height: 1.6;
+}
+
+/* BUTTON */
+
+.submit-button {
+  width: 100%;
+  background: var(--blue);
+  border: none;
+  color: white;
+  border-radius: 6px;
+  padding: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 18px;
+  transition: .2s;
+}
+
+.submit-button:hover {
+  background: var(--blue-dark);
+}
+
+.submit-button:disabled {
+  opacity: .6;
+  cursor: not-allowed;
+}
+
+.secure {
+  text-align: center;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+
+.secure span {
+  color: var(--success);
+}
+
+/* VALIDATION */
+
+.form-alert {
+  display: none;
+  padding: 12px;
+  border-radius: 6px;
+  background: #fff2f2;
+  color: var(--error);
+  font-size: 12px;
+  margin-top: 15px;
+}
+
+.form-alert.show {
+  display: block;
+}
+
+.success-message {
+  display: none;
+  padding: 18px;
+  border: 1px solid #b8dfcc;
+  background: #effaf4;
+  border-radius: 8px;
+  color: var(--success);
+  margin-top: 18px;
+}
+
+.success-message.show {
+  display: block;
+}
+
+/* FOOTER */
+
+.footer {
+  border-top: 1px solid var(--border);
+  background: white;
+  padding: 23px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .booking-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .summary {
+    position: static;
+    grid-row: 1;
+  }
+
+  .summary-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .summary-header {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 600px) {
+  .container {
+    padding: 0 15px;
+  }
+
+  .page {
+    padding-top: 22px;
+  }
+
+  .page-title {
+    font-size: 23px;
+  }
+
+  .card {
+    padding: 17px;
+  }
+
+  .hotel-info {
+    flex-direction: column;
+  }
+
+  .hotel-image {
+    width: 100%;
+    height: 150px;
+  }
+
+  .booking-details {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .form-grid,
+  .guest-row {
+    grid-template-columns: 1fr;
+  }
+
+  .summary-card {
+    display: block;
+  }
+
+  .step-line {
+    width: 15px;
+  }
+
+  .header-right {
+    font-size: 11px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <div class="logo">
+      LAUBERGE
+      <span>BOUTIQUE HOTELS GA</span>
+    </div>
+
+    <div class="header-right">
+      Нужна помощь?
+      <a href="mailto:booking@example.com">Связаться с нами</a>
+    </div>
+  </div>
+</header>
+
+<main class="container page">
+
+  <div class="breadcrumbs">
+    Главная / Бронирование / <span>Оформление заказа</span>
+  </div>
+
+  <h1 class="page-title">Завершение бронирования</h1>
+  <p class="page-subtitle">
+    Заполните данные гостя и проверьте информацию перед оплатой.
+  </p>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-number">✓</div>
+      <span>Выбор отеля</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step">
+      <div class="step-number">✓</div>
+      <span>Выбор номера</span>
+    </div>
+    <div class="step-line"></div>
+    <div class="step active">
+      <div class="step-number">3</div>
+      <span>Данные и оплата</span>
+    </div>
+  </div>
+
+  <form id="bookingForm" novalidate>
+
+    <div class="booking-layout">
+
+      <div class="left-column">
+
+        <!-- 1. BOOKING DETAILS -->
+
+        <section class="card" id="booking-details">
+
+          <div class="card-heading">
+            <div class="card-heading-left">
+              <div class="card-number">1</div>
+              <h2 class="card-title">Данные бронирования</h2>
+            </div>
+            <a href="#" class="edit-link">Изменить</a>
+          </div>
+
+          <div class="hotel-info">
+
+            <div class="hotel-image">
+              LAUBERGE
+            </div>
+
+            <div>
+              <div class="hotel-name">
+                Boutique Hotel Lauberge
+              </div>
+
+              <div class="hotel-address">
+                Москва, Россия · Адрес отеля
+              </div>
+
+              <div class="hotel-rating">★★★★★</div>
+
+              <div class="room-name">
+                Deluxe Room — номер Делюкс
+              </div>
+
+              <div class="room-details">
+                Двуспальная кровать · Вид на город · 32 м²
+              </div>
+            </div>
+
+          </div>
+
+          <div class="booking-details">
+
+            <div>
+              <div class="detail-label">Заезд</div>
+              <div class="detail-value">15 декабря 2026</div>
+              <div class="hint">После 14:00</div>
+            </div>
+
+            <div>
+              <div class="detail-label">Выезд</div>
+              <div class="detail-value">18 декабря 2026</div>
+              <div class="hint">До 12:00</div>
+            </div>
+
+            <div>
+              <div class="detail-label">Продолжительность</div>
+              <div class="detail-value">3 ночи</div>
+              <div class="hint">1 номер</div>
+            </div>
+
+          </div>
+
+        </section>
+
+        <!-- 2. GUEST INFORMATION -->
+
+        <section class="card">
+
+          <div class="card-heading">
+            <div class="card-heading-left">
+              <div class="card-number">2</div>
+              <h2 class="card-title">Данные основного гостя</h2>
+            </div>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group full" id="nameGroup">
+              <label>ФИО гостя <span class="required">*</span></label>
+              <input
+                class="form-control"
+                id="guestName"
+                type="text"
+                placeholder="Введите имя и фамилию"
+                autocomplete="name"
+                required>
+              <span class="error-message">
+                Укажите имя и фамилию гостя.
+              </span>
+            </div>
+
+            <div class="form-group" id="phoneGroup">
+              <label>Номер телефона <span class="required">*</span></label>
+              <input
+                class="form-control"
+                id="phone"
+                type="tel"
+                placeholder="+7 (___) ___-__-__"
+                autocomplete="tel"
+                required>
+              <span class="error-message">
+                Укажите корректный номер телефона.
+              </span>
+            </div>
+
+            <div class="form-group" id="emailGroup">
+              <label>Email <span class="required">*</span></label>
+              <input
+                class="form-control"
+                id="email"
+                type="email"
+                placeholder="example@mail.com"
+                autocomplete="email"
+                required>
+              <span class="error-message">
+                Укажите корректный адрес электронной почты.
+              </span>
+            </div>
+
+          </div>
+
+          <div class="price-divider"></div>
+
+          <div class="card-title" style="font-size:14px;margin-bottom:15px;">
+            Количество гостей
+          </div>
+
+          <div class="guest-row">
+
+            <div class="guest-box">
+              <label>Взрослые</label>
+              <input
+                type="number"
+                id="adults"
+                value="2"
+                min="1"
+                max="6">
+            </div>
+
+            <div class="guest-box">
+              <label>Дети</label>
+              <input
+                type="number"
+                id="children"
+                value="0"
+                min="0"
+                max="4">
+            </div>
+
+          </div>
+
+          <div class="form-group" id="agesGroup" style="display:none;">
+            <label>Возраст детей</label>
+            <input
+              class="form-control"
+              id="childAges"
+              placeholder="Например: 4, 7">
+            <span class="hint">
+              Укажите возраст каждого ребёнка.
+            </span>
+            <span class="error-message">
+              Укажите возраст всех детей.
+            </span>
+          </div>
+
+        </section>
+
+        <!-- 3. SPECIAL REQUESTS -->
+
+        <section class="card">
+
+          <div class="card-heading">
+            <div class="card-heading-left">
+              <div class="card-number">3</div>
+              <h2 class="card-title">Специальные пожелания</h2>
+            </div>
+          </div>
+
+          <div class="option-list">
+
+            <label class="option-item">
+              <input type="checkbox" id="lateArrival">
+              <div class="option-content">
+                <div class="option-name">Поздний заезд</div>
+                <div class="option-description">
+                  Планирую прибыть после стандартного времени заселения.
+                </div>
+              </div>
+            </label>
+
+            <label class="option-item">
+              <input type="checkbox" id="babyCot">
+              <div class="option-content">
+                <div class="option-name">Детская кроватка</div>
+                <div class="option-description">
+                  Пожалуйста, подготовьте кроватку для ребёнка.
+                </div>
+              </div>
+            </label>
+
+            <label class="option-item">
+              <input type="checkbox" id="quietRoom">
+              <div class="option-content">
+                <div class="option-name">Тихий номер</div>
+                <div class="option-description">
+                  Предпочтительно размещение вдали от лифта.
+                </div>
+              </div>
+            </label>
+
+          </div>
+
+          <div class="form-group full" style="margin-top:18px;">
+            <label>Другие пожелания или комментарии</label>
+            <textarea
+              class="form-control"
+              id="requests"
+              placeholder="Укажите ваши пожелания: этаж, вид из окна, время прибытия и другие детали..."></textarea>
+            <span class="hint">
+              Пожелания учитываются при возможности и не всегда могут быть гарантированы.
+            </span>
+          </div>
+
+        </section>
+
+        <!-- 4. EXTRA SERVICES -->
+
+        <section class="card">
+
+          <div class="card-heading">
+            <div class="card-heading-left">
+              <div class="card-number">4</div>
+              <h2 class="card-title">Дополнительные услуги</h2>
+            </div>
+          </div>
+
+          <div class="option-list">
+
+            <label class="option-item">
+              <input
+                type="checkbox"
+                class="extra"
+                data-name="Завтрак"
+                data-price="1800">
+              <div class="option-content">
+                <div class="option-name">Завтрак</div>
+                <div class="option-description">
+                  Завтрак для одного гостя за одну ночь.
+                </div>
+              </div>
+              <div class="option-price">1 800 ₽</div>
+            </label>
+
+            <label class="option-item">
+              <input
+                type="checkbox"
+                class="extra"
+                data-name="Поздний выезд"
+                data-price="2500">
+              <div class="option-content">
+                <div class="option-name">Поздний выезд</div>
+                <div class="option-description">
+                  Продление проживания до 16:00.
+                </div>
+              </div>
+              <div class="option-price">2 500 ₽</div>
+            </label>
+
+            <label class="option-item">
+              <input
+                type="checkbox"
+                class="extra"
+                data-name="Трансфер"
+                data-price="2000">
+              <div class="option-content">
+                <div class="option-name">Трансфер</div>
+                <div class="option-description">
+                  Индивидуальный трансфер до отеля.
+                </div>
+              </div>
+              <div class="option-price">2 000 ₽</div>
+            </label>
+
+          </div>
+
+        </section>
+
+        <!-- 5. PAYMENT -->
+
+        <section class="card">
+
+          <div class="card-heading">
+            <div class="card-heading-left">
+              <div class="card-number">5</div>
+              <h2 class="card-title">Способ оплаты</h2>
+            </div>
+          </div>
+
+          <div class="payment-options">
+
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                value="full"
+                checked>
+
+              <div class="payment-text">
+                <div class="payment-name">Полная предоплата</div>
+                <div class="payment-description">
+                  Оплатить всю сумму сейчас. Бронирование подтверждается после успешной оплаты.
+                </div>
+              </div>
+
+              <div class="payment-amount" id="fullAmount">
+                30 500 ₽
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                value="partial">
+
+              <div class="payment-text">
+                <div class="payment-name">Частичная предоплата</div>
+                <div class="payment-description">
+                  Оплатить 30% сейчас, остаток — в соответствии с условиями бронирования.
+                </div>
+              </div>
+
+              <div class="payment-amount" id="partialAmount">
+                9 150 ₽
+              </div>
+            </label>
+
+            <label class="payment-option">
+              <input
+                type="radio"
+                name="payment"
+                value="hotel">
+
+              <div class="payment-text">
+                <div class="payment-name">Оплата в отеле</div>
+                <div class="payment-description">
+                  Оплата при заселении, если тариф допускает такой вариант.
+                </div>
+              </div>
+
+              <div class="payment-amount">0 ₽ сейчас</div>
+            </label>
+
+          </div>
+
+          <div class="form-alert" id="paymentAlert">
+            Не удалось обработать платёж. Проверьте выбранный способ оплаты и попробуйте ещё раз.
+          </div>
+
+        </section>
+
+        <!-- CONSENT -->
+
+        <section class="card">
+
+          <label class="option-item" style="border:none;padding:0;">
+            <input type="checkbox" id="agreement">
+
+            <div class="option-content">
+              Я ознакомился(лась) и согласен(на) с
+              <a href="#" style="color:var(--accent);">
+                условиями бронирования
+              </a>,
+              <a href="#" style="color:var(--accent);">
+                политикой отмены
+              </a>
+              и обработкой персональных данных.
+              <span class="required">*</span>
+            </div>
+          </label>
+
+          <div class="form-alert" id="agreementAlert">
+            Для продолжения необходимо принять условия бронирования.
+          </div>
+
+        </section>
+
+      </div>
+
+      <!-- RIGHT COLUMN: SUMMARY -->
+
+      <aside class="summary">
+
+        <div class="summary-card">
+
+          <div class="summary-header">
+            <h2>Ваше бронирование</h2>
+            <p>Проверьте стоимость перед подтверждением</p>
+          </div>
+
+          <div class="summary-body">
+
+            <div class="price-row">
+              <span>Проживание (3 ночи)</span>
+              <span id="roomPrice">24 000 ₽</span>
+            </div>
+
+            <div class="price-row">
+              <span>Налоги и сборы</span>
+              <span id="taxPrice">3 000 ₽</span>
+            </div>
+
+            <div class="price-row">
+              <span>Обязательные услуги</span>
+              <span id="mandatoryPrice">500 ₽</span>
+            </div>
+
+            <div class="price-divider"></div>
+
+            <div class="price-row">
+              <span>Дополнительные услуги</span>
+              <span id="extraPrice">0 ₽</span>
+            </div>
+
+            <div id="selectedExtras"></div>
+
+            <div class="price-divider"></div>
+
+            <div class="total-row">
+              <span class="total-label">Итого</span>
+              <span class="total-value" id="totalPrice">
+                27 500 ₽
+              </span>
+            </div>
+
+            <div class="pay-now">
+              <div class="detail-label">К оплате сейчас</div>
+              <strong id="payNow">27 500 ₽</strong>
+            </div>
+
+            <div class="summary-note">
+              Итоговая сумма включает проживание, налоги, сборы и выбранные услуги.
+
+              <br><br>
+
+              Условия возврата и отмены зависят от выбранного тарифа.
+            </div>
+
+            <button type="submit" class="submit-button" id="submitButton">
+              Подтвердить бронирование
+            </button>
+
+            <div class="secure">
+              <span>✓</span> Безопасное оформление бронирования
+            </div>
+
+            <div class="success-message" id="successMessage">
+              <strong>Данные заполнены!</strong>
+              <p style="margin-top:7px;">
+                Демонстрационный макет: бронирование не создано,
+                платёж не выполнен. Для реального оформления
+                требуется подключение системы бронирования и платёжного шлюза.
+              </p>
+            </div>
+
+          </div>
+        </div>
+
+      </aside>
+
+    </div>
+
+  </form>
+
+</main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div>© 2026 Boutique Hotels Lauberge GA</div>
+    <div>Конфиденциальность · Условия бронирования · Поддержка</div>
+  </div>
+</footer>
+
+<script>
+
+// DEMO PRICES
+
+const roomPrice = 24000;
+const taxPrice = 3000;
+const mandatoryPrice = 500;
+
+const extraInputs = document.querySelectorAll(".extra");
+
+const formatPrice = (value) =>
+  new Intl.NumberFormat("ru-RU").format(value) + " ₽";
+
+// CHILDREN
+
+const childrenInput = document.getElementById("children");
+const agesGroup = document.getElementById("agesGroup");
+
+childrenInput.addEventListener("input", () => {
+  const count = Math.max(0, Number(childrenInput.value) || 0);
+  agesGroup.style.display = count > 0 ? "flex" : "none";
+  updatePrices();
+});
+
+// PRICE CALCULATION
+
+function getExtraTotal() {
+  let total = 0;
+
+  extraInputs.forEach(input => {
+    if (input.checked) {
+      total += Number(input.dataset.price);
+    }
+  });
+
+  return total;
+}
+
+function updatePrices() {
+
+  const extras = getExtraTotal();
+  const total = roomPrice + taxPrice + mandatoryPrice + extras;
+
+  const payment = document.querySelector(
+    'input[name="payment"]:checked'
+  ).value;
+
+  let payNow = 0;
+
+  if (payment === "full") {
+    payNow = total;
+  } else if (payment === "partial") {
+    payNow = Math.ceil(total * 0.3);
+  }
+
+  document.getElementById("extraPrice").textContent =
+    formatPrice(extras);
+
+  document.getElementById("totalPrice").textContent =
+    formatPrice(total);
+
+  document.getElementById("payNow").textContent =
+    formatPrice(payNow);
+
+  document.getElementById("fullAmount").textContent =
+    formatPrice(total);
+
+  document.getElementById("partialAmount").textContent =
+    formatPrice(Math.ceil(total * 0.3));
+
+  document.getElementById("selectedExtras").innerHTML = "";
+
+  extraInputs.forEach(input => {
+
+    if (!input.checked) return;
+
+    const row = document.createElement("div");
+    row.className = "price-row";
+
+    const name = document.createElement("span");
+    name.textContent = input.dataset.name;
+
+    const price = document.createElement("span");
+    price.textContent = formatPrice(Number(input.dataset.price));
+
+    row.append(name, price);
+
+    document.getElementById("selectedExtras").appendChild(row);
+  });
+}
+
+// LISTENERS
+
+extraInputs.forEach(input => {
+  input.addEventListener("change", updatePrices);
+});
+
+document.querySelectorAll('input[name="payment"]').forEach(input => {
+  input.addEventListener("change", updatePrices);
+});
+
+// VALIDATION
+
+function validateField(inputId, groupId, validation) {
+
+  const input = document.getElementById(inputId);
+  const group = document.getElementById(groupId);
+
+  const valid = validation(input.value.trim());
+
+  group.classList.toggle("has-error", !valid);
+
+  return valid;
+}
+
+document.getElementById("bookingForm").addEventListener(
+  "submit",
+  function(event) {
+
+    event.preventDefault();
+
+    document.getElementById("successMessage").classList.remove("show");
+    document.getElementById("paymentAlert").classList.remove("show");
+
+    let isValid = true;
+
+    const nameValid = validateField(
+      "guestName",
+      "nameGroup",
+      value => value.length >= 3 && value.trim().split(/\s+/).length >= 2
+    );
+
+    const phoneValid = validateField(
+      "phone",
+      "phoneGroup",
+      value => value.replace(/\D/g, "").length >= 10
+    );
+
+    const emailValid = validateField(
+      "email",
+      "emailGroup",
+      value => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+    );
+
+    isValid = nameValid && phoneValid && emailValid;
+
+    const adults = Number(document.getElementById("adults").value);
+    const children = Number(childrenInput.value);
+
+    if (
+      !Number.isInteger(adults) ||
+      adults < 1 ||
+      adults > 6 ||
+      !Number.isInteger(children) ||
+      children < 0 ||
+      children > 4
+    ) {
+      isValid = false;
+      alert("Проверьте количество взрослых и детей.");
+    }
+
+    if (children > 0) {
+
+      const ages = document.getElementById("childAges")
+        .value.split(",")
+        .map(age => age.trim())
+        .filter(age => age !== "");
+
+      if (ages.length !== children ||
+          ages.some(age => !Number.isInteger(Number(age)) ||
+          Number(age) < 0 || Number(age) > 17)) {
+
+        document.getElementById("agesGroup")
+          .classList.add("has-error");
+
+        isValid = false;
+
+      } else {
+        document.getElementById("agesGroup")
+          .classList.remove("has-error");
+      }
+    }
+
+    const agreement = document.getElementById("agreement").checked;
+
+    document.getElementById("agreementAlert")
+      .classList.toggle("show", !agreement);
+
+    if (!agreement) isValid = false;
+
+    if (!isValid) {
+
+      const firstError = document.querySelector(
+        ".has-error, #agreementAlert.show"
+      );
+
+      if (firstError) {
+        firstError.scrollIntoView({
+          behavior: "smooth",
+          block: "center"
+        });
+      }
+
+      return;
+    }
+
+    // DEMO: show confirmation.
+    // Real project: send data to booking API and payment gateway.
+
+    document.getElementById("successMessage")
+      .classList.add("show");
+
+    document.getElementById("successMessage")
+      .scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+      });
+
+  }
+);
+
+// CLEAR VALIDATION WHILE TYPING
+
+["guestName", "phone", "email"].forEach(id => {
+
+  document.getElementById(id).addEventListener("input", () => {
+
+    document.getElementById(
+      id === "guestName" ? "nameGroup" :
+      id === "phone" ? "phoneGroup" : "emailGroup"
+    ).classList.remove("has-error");
+
+  });
+
+});
+
+// INITIAL CALCULATION
+
+updatePrices();
+
+</script>
+
+</body>
+</html>
